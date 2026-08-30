@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>သိပ္ပံဆိုင်ရာ အတိုင်းအတာများနှင့် လက်တွေ့ခန်းသုံးပစ္စည်းများ</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .intro-card, .activity-card {
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 12px;
+      border-left: 5px solid #38bdf8;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      margin-bottom: 25px;
+    }
+
+    .intro-title {
+      font-size: 18px;
+      font-weight: bold;
+      color: #38bdf8;
+      margin-bottom: 8px;
+    }
+
+    .intro-text {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #cbd5e1;
+    }
+
+    .activity-title {
+      font-size: 16px;
+      font-weight: bold;
+      color: #38bdf8;
+      margin-bottom: 10px;
+    }
+
+    .styled-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      font-size: 14px;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+
+    .styled-table thead tr {
+      background-color: #0284c7;
+      color: white;
+      text-align: left;
+    }
+
+    .styled-table th, .styled-table td {
+      padding: 12px 15px;
+      border-bottom: 1px solid #334155;
+    }
+
+    .styled-table tbody tr:nth-of-type(even) {
+      background-color: #0f172a;
+    }
+
+    .styled-table tbody tr:hover {
+      background-color: #1e293b;
+    }
+
+    .unit-input {
+      width: 100%;
+      padding: 8px 10px;
+      background-color: #0f172a;
+      border: 1px solid #475569;
+      color: #f8fafc;
+      border-radius: 6px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .unit-input:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 5px rgba(56, 189, 248, 0.4);
+    }
+
+    .cards-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .unit-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+      text-align: center;
+      cursor: pointer;
+      min-height: 120px;
+      transition: all 0.3s ease;
+    }
+
+    .unit-card:hover, .unit-card:active {
+      transform: translateY(-5px);
+      background-color: #0284c7;
+      color: white;
+    }
+
+    .label {
+      font-size: 15px;
+      font-weight: bold;
+      line-height: 1.4;
+    }
+
+    .unit {
+      font-size: 14px;
+      margin-top: 10px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .unit-card:hover .unit, 
+    .unit-card:active .unit {
+      opacity: 1;
+    }
+
+    .section-divider {
+      border: 0;
+      height: 1px;
+      background: #334155;
+      margin: 35px 0;
+    }
+
+    .activity-header-2 {
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      color: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+      margin-bottom: 20px;
+    }
+
+    .activity-title-2 {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .activity-desc-2 {
+      font-size: 14px;
+      line-height: 1.6;
+      opacity: 0.95;
+    }
+
+    .accordion-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .accordion-item {
+      background: #1e293b;
+      border-radius: 10px;
+      padding: 16px;
+      border-left: 4px solid #6366f1;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .reveal-box {
+      background-color: #312e81;
+      border: 2px dashed #6366f1;
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+      font-weight: bold;
+      color: #a5b4fc;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      user-select: none;
+    }
+
+    .reveal-box:hover {
+      background-color: #6366f1;
+      color: white;
+      border-style: solid;
+    }
+
+    .unit-info {
+      font-size: 15px;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+
+    .symbol-badge {
+      background: #10b981;
+      color: white;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .reveal-box span.answer {
+      display: none;
+    }
+
+    .reveal-box:active span.answer,
+    .reveal-box:hover span.answer {
+      display: inline;
+    }
+
+    .reveal-box:active .hint,
+    .reveal-box:hover .hint {
+      display: none;
+    }
+
+    .lab-header {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(2, 132, 199, 0.3);
+      margin-bottom: 25px;
+    }
+
+    .lab-title {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .lab-desc {
+      font-size: 14px;
+      line-height: 1.6;
+      opacity: 0.95;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 15px;
+    }
+
+    .flip-card {
+      background-color: transparent;
+      height: 220px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 14px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .flip-card-front {
+      background: #1e293b;
+      border: 1px solid #334155;
+    }
+
+    .tool-icon {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    .tool-name {
+      font-size: 14px;
+      font-weight: bold;
+      color: #38bdf8;
+    }
+
+    .hint-text {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 8px;
+    }
+
+    .flip-card-back {
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: white;
+      transform: rotateY(180deg);
+    }
+
+    .back-title {
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 6px;
+      text-decoration: underline;
+    }
+
+    .back-desc {
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .fire-container {
+      position: relative;
+      width: 40px;
+      height: 45px;
+      margin-bottom: 10px;
+    }
+
+    .flame {
+      position: absolute;
+      bottom: 5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 22px;
+      height: 32px;
+      background: linear-gradient(to top, #ff4500, #ff8c00, #ffd700);
+      border-radius: 50% 50% 20% 20%;
+      animation: flicker 0.15s infinite alternate ease-in-out;
+      box-shadow: 0 0 15px #ff4500, 0 0 25px #ffd700;
+    }
+
+    .burner-base {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 30px;
+      height: 8px;
+      background: #94a3b8;
+      border-radius: 2px;
+    }
+
+    @keyframes flicker {
+      0% { transform: translateX(-50%) scale(1) rotate(-1deg); opacity: 0.9; }
+      100% { transform: translateX(-50%) scale(1.1) rotate(2deg); opacity: 1; }
+    }
+
+    @media (max-width: 500px) {
+      .accordion-item {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .symbol-badge {
+        justify-self: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <!-- ၁။ နိဒါန်းပျိုး စာသားများ -->
+    <div class="intro-card">
+      <div class="intro-title">၁-၄ အတိုင်းအတာ၊ သင်္ကေတနှင့် သိပ္ပံလက်တွေ့ခန်းသုံးပစ္စည်းများ</div>
+      <div class="intro-text">
+        ဤသင်ခန်းစာတွင် လက်တွေ့ဘဝတွင် အသုံးများသော သိပ္ပံဆိုင်ရာ အတိုင်းအတာ၊ သင်္ကေတနှင့် သိပ္ပံလက်တွေ့ခန်းသုံး ပစ္စည်းများအကြောင်းကို လေ့လာကြရမည်ဖြစ်သည်၊၊
+      </div>
+    </div>
+
+    <!-- ၂။ လုပ်ငန်း (၁) နှင့် အဖွဲ့လိုက်ဆွေးနွေးရန် ဇယား -->
+    <div class="activity-card">
+      <div class="activity-title">လုပ်ငန်း (၁)</div>
+      <p class="intro-text">
+        နေ့စဉ်ဘဝတွင် အသုံးပြုနေသော အချိန်၊ အကွာအဝေး၊ အပူချိန်၊ ဒြပ်ထု(အလေးချိန်) စသည်တို့နှင့် သက်ဆိုင်သော အတိုင်းအတာများကို အဖွဲ့လိုက်ဆွေးနွေးပါ။ အတန်းသို့ တင်ပြပါ။
+      </p>
+
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>အမျိုးအမည်</th>
+            <th>အတိုင်းအတာ၏ယူနစ် (unit)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>အချိန် (time)</td>
+            <td><input type="text" class="unit-input" placeholder="အဖြေဖြည့်ပါ (ဥပမာ - စက္ကန့်)"></td>
+          </tr>
+          <tr>
+            <td>အကွာအဝေး (distance)</td>
+            <td><input type="text" class="unit-input" placeholder="အဖြေဖြည့်ပါ (ဥပမာ - မီတာ)"></td>
+          </tr>
+          <tr>
+            <td>အပူချိန် (temperature)</td>
+            <td><input type="text" class="unit-input" placeholder="အဖြေဖြည့်ပါ (ဥပမာ - ဆဲလ်စီးယပ်)"></td>
+          </tr>
+          <tr>
+            <td>ဒြပ်ထု (mass)</td>
+            <td><input type="text" class="unit-input" placeholder="အဖြေဖြည့်ပါ (ဥပမာ - ကီလိုဂရမ်)"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ၃။ Interactive Cards -->
+    <div class="cards-container">
+      <div class="unit-card">
+        <div class="label">အချိန်<br>(Time)</div>
+        <div class="unit">⏱️ စက္ကန့် (s)</div>
+      </div>
+
+      <div class="unit-card">
+        <div class="label">အကွာအဝေး<br>(Distance)</div>
+        <div class="unit">📏 မီတာ (m)</div>
+      </div>
+
+      <div class="unit-card">
+        <div class="label">အပူချိန်<br>(Temp)</div>
+        <div class="unit">🌡️ ဆဲလ်စီးယပ် (℃)</div>
+      </div>
+
+      <div class="unit-card">
+        <div class="label">ဒြပ်ထု<br>(Mass)</div>
+        <div class="unit">⚖️ ကီလိုဂရမ် (kg)</div>
+      </div>
+    </div>
+
+    <hr class="section-divider">
+
+    <!-- ၄။ လုပ်ငန်း (၂) Section -->
+    <div class="activity-header-2">
+      <div class="activity-title-2">လုပ်ငန်း (၂)</div>
+      <p class="activity-desc-2">
+        အထက်ပါဇယားကို အခြေခံ၍ ကောက်ချက်ချပါ။ နိုင်ငံအသီးသီးမှ သိပ္ပံပညာရှင်များသည် သိပ္ပံဆိုင်ရာအတိုင်းအတာ၏ယူနစ် (unit) များ၊ သင်္ကေတများ၊ သိပ္ပံခန်းသုံးလက်တွေ့ပစ္စည်းများကိုလည်း တူညီစွာအသုံးပြုကြသည်။ အသုံးများသော ယူနစ် (unit) ငါးမျိုး ရှိသည်။ ယင်းတို့၏ အတိုင်းအတာဆိုင်ရာ အသုံးအနှုန်းများ၏အမည်များနှင့် သင်္ကေတများကိုကြည့်၍ ဇယားတွင်ဖြည့်စွက်ပါ။
+      </p>
+    </div>
+
+    <!-- ၅။ Accordion List Design -->
+    <div class="accordion-group">
+
+      <div class="accordion-item">
+        <div class="reveal-box">
+          <span class="hint">❓ နှိပ်၍ အမျိုးအမည် ကြည့်ပါ</span>
+          <span class="answer">အကွာအဝေး (Distance)</span>
+        </div>
+        <div class="unit-info">မီတာ (metre)</div>
+        <div class="symbol-badge">m</div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="reveal-box">
+          <span class="hint">❓ နှိပ်၍ အမျိုးအမည် ကြည့်ပါ</span>
+          <span class="answer">ဒြပ်ထု (Mass)</span>
+        </div>
+        <div class="unit-info">ကီလိုဂရမ် (kilogram)</div>
+        <div class="symbol-badge">kg</div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="reveal-box">
+          <span class="hint">❓ နှိပ်၍ အမျိုးအမည် ကြည့်ပါ</span>
+          <span class="answer">အချိန် (Time)</span>
+        </div>
+        <div class="unit-info">စက္ကန့် (second)</div>
+        <div class="symbol-badge">s</div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="reveal-box">
+          <span class="hint">❓ နှိပ်၍ အမျိုးအမည် ကြည့်ပါ</span>
+          <span class="answer">အပူချိန် (Temperature)</span>
+        </div>
+        <div class="unit-info">ဒီဂရီဆဲလ်စီးယပ် (degree celsius)</div>
+        <div class="symbol-badge">°C</div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="reveal-box">
+          <span class="hint">❓ နှိပ်၍ အမျိုးအမည် ကြည့်ပါ</span>
+          <span class="answer">ပါဝင်ပစ္စည်း၏ ပမာဏ (Amount of substance)</span>
+        </div>
+        <div class="unit-info">မိုး (mole)</div>
+        <div class="symbol-badge">mol</div>
+      </div>
+
+    </div>
+
+    <hr class="section-divider">
+
+    <!-- ၆။ လုပ်ငန်း (၃) Section -->
+    <div class="lab-header">
+      <div class="lab-title">လုပ်ငန်း (၃)</div>
+      <p class="lab-desc">
+        သိပ္ပံခန်းသုံး လက်တွေ့ပစ္စည်းများကို ဖော်ပြထားပါသည်။ မည်သည့်နေရာတွင် အသုံးပြုကြသည်ကို အုပ်စုလိုက် ဆွေးနွေးပြီး ဖြည့်စွက်ပါ။ <br><b>(ကဒ်များကို နှိပ်လိုက်ပါက 3D လှည့်ပြီး အသံပါ ထွက်လာပါမည်)</b>
+      </p>
+    </div>
+
+    <div class="gallery-grid">
+
+      <div class="flip-card" onclick="toggleCard(this, 'ခြင်တွယ်ဖန်တိုင်။ အရည်များ၏ ထုထည်ကို တိကျစွာ တိုင်းတာရန် အသုံးပြုသည်။')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <div class="tool-icon">🧪</div>
+            <div class="tool-name">(က) ခြင်တွယ်ဖန်တိုင်</div>
+            <div class="hint-text">🔊 နှိပ်၍ အသံနားထောင်ပါ</div>
+          </div>
+          <div class="flip-card-back">
+            <div class="back-title">အသုံးပြုပုံ</div>
+            <div class="back-desc">အရည်များ၏ ထုထည်ကို တိကျစွာ တိုင်းတာရန် အသုံးပြုသည်။</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" onclick="toggleCard(this, 'ဘီကာ။ အရည်များကို ထည့်ထားရန်၊ ရောစပ်ရန်နှင့် အပူပေးရန် အသုံးပြုသည်။')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <div class="tool-icon">🥛</div>
+            <div class="tool-name">(ခ) ဘီကာ</div>
+            <div class="hint-text">🔊 နှိပ်၍ အသံနားထောင်ပါ</div>
+          </div>
+          <div class="flip-card-back">
+            <div class="back-title">အသုံးပြုပုံ</div>
+            <div class="back-desc">အရည်များကို ထည့်ထားရန်၊ ရောစပ်ရန်နှင့် အပူပေးရန် အသုံးပြုသည်။</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" onclick="toggleCard(this, 'ထောက်တိုင်။ လက်တွေ့စမ်းသပ်ရာတွင် အခြားပစ္စည်းများကို မြဲမြံစွာ ထိန်းကိုင်ထားရန် သုံးသည်။')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <div class="tool-icon">🔬</div>
+            <div class="tool-name">(ဂ) ထောက်တိုင်</div>
+            <div class="hint-text">🔊 နှိပ်၍ အသံနားထောင်ပါ</div>
+          </div>
+          <div class="flip-card-back">
+            <div class="back-title">အသုံးပြုပုံ</div>
+            <div class="back-desc">လက်တွေ့စမ်းသပ်ရာတွင် အခြားပစ္စည်းများကို မြဲမြံစွာ ထိန်းကိုင်ထားရန် သုံးသည်။</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" onclick="toggleCard(this, 'သုံးချောင်းထောက်။ အပူပေးစမ်းသပ်သည့်အခါ ဘီကာ သို့မဟုတ် ဖန်ခွက်များကို ထိန်းမထားရန် သုံးသည်။')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <div class="tool-icon">🔺</div>
+            <div class="tool-name">(ဃ) သုံးချောင်းထောက်</div>
+            <div class="hint-text">🔊 နှိပ်၍ အသံနားထောင်ပါ</div>
+          </div>
+          <div class="flip-card-back">
+            <div class="back-title">အသုံးပြုပုံ</div>
+            <div class="back-desc">အပူပေးစမ်းသပ်သည့်အခါ ဘီကာ သို့မဟုတ် ဖန်ခွက်များကို ထိန်းမထားရန် သုံးသည်။</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" onclick="toggleCard(this, 'ဒစ်ဂျစ်တယ်ချိန်ခွင်။ ဝတ္ထုပစ္စည်း သို့မဟုတ် ဓာတ်ပစ္စည်းများ၏ ဒြပ်ထုကို တိကျစွာ တိုင်းတာရန် သုံးသည်။')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <div class="tool-icon">⚖️</div>
+            <div class="tool-name">(င) ဒစ်ဂျစ်တယ်ချိန်ခွင်</div>
+            <div class="hint-text">🔊 နှိပ်၍ အသံနားထောင်ပါ</div>
+          </div>
+          <div class="flip-card-back">
+            <div class="back-title">အသုံးပြုပုံ</div>
+            <div class="back-desc">ဝတ္ထုပစ္စည်း သို့မဟုတ် ဓာတ်ပစ္စည်းများ၏ ဒြပ်ထုကို တိကျစွာ တိုင်းတာရန် သုံးသည်။</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" onclick="toggleCard(this, 'ဗန်ဆင်မီးတိုင်။ ဓာတ်ခွဲခန်းအတွင်း စမ်းသပ်မှုများအတွက် အပူပေးရန် မီးတိုင်အဖြစ် အသုံးပြုသည်။')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <div class="fire-container">
+              <div class="flame"></div>
+              <div class="burner-base"></div>
+            </div>
+            <div class="tool-name">(စ) ဗန်ဆင်မီးတိုင်</div>
+            <div class="hint-text">🔊 နှိပ်၍ အသံနားထောင်ပါ</div>
+          </div>
+          <div class="flip-card-back">
+            <div class="back-title">အသုံးပြုပုံ</div>
+            <div class="back-desc">ဓာတ်ခွဲခန်းအတွင်း စမ်းသပ်မှုများအတွက် အပူပေးရန် မီးတိုင်အဖြစ် အသုံးပြုသည်။</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" onclick="toggleCard(this, 'လက်တွေ့ခန်းသုံး မျက်မှန်။ ဓာတုပစ္စည်းများ စစဉ်းထွက်ခြင်းမှ မျက်စိကို ဘေးကင်းအောင် ကာကွယ်ရန် သုံးသည်။')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <div class="tool-icon">🥽</div>
+            <div class="tool-name">(ဆ) လက်တွေ့ခန်းသုံး မျက်မှန်</div>
+            <div class="hint-text">🔊 နှိပ်၍ အသံနားထောင်ပါ</div>
+          </div>
+          <div class="flip-card-back">
+            <div class="back-title">အသုံးပြုပုံ</div>
+            <div class="back-desc">ဓာတုပစ္စည်းများ စစဉ်းထွက်ခြင်းမှ မျက်စိကို ဘေးကင်းအောင် ကာကွယ်ရန် သုံးသည်။</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" onclick="toggleCard(this, 'သာမိုမီတာ။ ဝတ္ထု သို့မဟုတ် အရည်များ၏ အပူချိန်ကို တိုင်းတာရန် အသုံးပြုသည်။')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <div class="tool-icon">🌡️</div>
+            <div class="tool-name">(ဇ) သာမိုမီတာ</div>
+            <div class="hint-text">🔊 နှိပ်၍ အသံနားထောင်ပါ</div>
+          </div>
+          <div class="flip-card-back">
+            <div class="back-title">အသုံးပြုပုံ</div>
+            <div class="back-desc">ဝတ္ထု သို့မဟုတ် အရည်များ၏ အပူချိန်ကို တိုင်းတာရန် အသုံးပြုသည်။</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    function toggleCard(card, textToRead) {
+      card.classList.toggle('flipped');
+
+      if (card.classList.contains('flipped') && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+
+        const speech = new SpeechSynthesisUtterance(textToRead);
+        
+        // ဘာသာစကား Voice Engine ကို ပိုမိုငြိမ်အောင် ညှိထားခြင်း
+        speech.lang = 'my-MM';
+        speech.rate = 0.85; // အသံထွက် ပိုမိုရှင်းလင်းစေရန် အရှိန် အနည်းငယ် လျှော့ထားသည်
+        speech.pitch = 1.0;  // ပုံမှန် အသံ Pitch သို့ သတ်မှတ်ထားသည်
+
+        // စက် သို့မဟုတ် Browser တွင် ထောက်ပံ့ထားသော အသံများကို ရှာဖွေစစ်ဆေးခြင်း
+        const voices = window.speechSynthesis.getVoices();
+        const myanmarVoice = voices.find(v => v.lang.includes('my') || v.lang.includes('MM'));
+        if (myanmarVoice) {
+          speech.voice = myanmarVoice;
+        }
+
+        window.speechSynthesis.speak(speech);
+      }
+    }
+
+    // Browser ကိုစတင်ဖွင့်ချိန်တွင် Voice Engine များ တက်လာစေရန် Load လုပ်ပေးခြင်း
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => {
+        window.speechSynthesis.getVoices();
+      };
+    }
+  </script>
+
+</body>
+</html>
